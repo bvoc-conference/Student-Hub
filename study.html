@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Planner - Student Hub</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/study.css">
+
+<script>
+
+let currentUser;
+
+// 🔐 Page Load + Protection
+window.onload = function () {
+
+    currentUser = localStorage.getItem("loggedInUser");
+
+    if (!currentUser) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    loadStudy();
+};
+
+
+// 📦 Load Study Entries
+function loadStudy() {
+
+    let studyData = JSON.parse(
+        localStorage.getItem("studyData_" + currentUser)
+    ) || [];
+
+    let tableBody = document.getElementById("studyTableBody");
+    tableBody.innerHTML = "";
+
+    studyData.forEach((entry, index) => {
+
+        let row = `
+            <tr>
+                <td>${entry.subject}</td>
+                <td>${entry.topic}</td>
+                <td>${entry.date}</td>
+                <td>${entry.time}</td>
+                <td>
+                    <button onclick="deleteStudy(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+
+        tableBody.innerHTML += row;
+    });
+}
+
+
+// ➕ Add Study Entry
+function addStudy() {
+
+    let subject = document.getElementById("subject").value.trim();
+    let topic = document.getElementById("topic").value.trim();
+    let date = document.getElementById("date").value;
+    let time = document.getElementById("time").value;
+
+    if (!subject || !topic || !date || !time) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let studyData = JSON.parse(
+        localStorage.getItem("studyData_" + currentUser)
+    ) || [];
+
+    studyData.push({ subject, topic, date, time });
+
+    localStorage.setItem(
+        "studyData_" + currentUser,
+        JSON.stringify(studyData)
+    );
+
+    document.getElementById("subject").value = "";
+    document.getElementById("topic").value = "";
+    document.getElementById("date").value = "";
+    document.getElementById("time").value = "";
+
+    loadStudy();
+}
+
+
+// ❌ Delete Entry
+function deleteStudy(index) {
+
+    let studyData = JSON.parse(
+        localStorage.getItem("studyData_" + currentUser)
+    ) || [];
+
+    studyData.splice(index, 1);
+
+    localStorage.setItem(
+        "studyData_" + currentUser,
+        JSON.stringify(studyData)
+    );
+
+    loadStudy();
+}
+
+
+// 🚪 Logout
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+  <div class="header-container">
+    <h2><a href="dashboard.html" class="logo">STUDENT HUB</a></h2>
+    <nav>
+      <a href="dashboard.html">Home</a>
+      <a href="study.html">Study Planner</a>
+      <a href="attendance.html">Attendance Calculator</a>
+      <a href="expense.html">Expense Tracker</a>
+      <a href="diet.html">Diet Chart</a>
+      <a href="contact.html">Contact</a>
+      <a href="#" onclick="logout()">Log Out</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+<h1>Study <span>Planner</span></h1>
+
+<section>
+
+<div class="form-row">
+<label>Subject</label>
+<input type="text" id="subject">
+</div>
+
+<div class="form-row">
+<label>Topic</label>
+<input type="text" id="topic">
+</div>
+
+<div class="form-row">
+<label>Date</label>
+<input type="date" id="date">
+</div>
+
+<div class="form-row">
+<label>Time</label>
+<input type="time" id="time">
+</div>
+
+<button onclick="addStudy()">ADD</button>
+
+</section>
+
+<hr>
+
+<h2>Your Study Entries</h2>
+
+<table border="1" width="600">
+<thead>
+<tr>
+<th>Subject</th>
+<th>Topic</th>
+<th>Date</th>
+<th>Time</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="studyTableBody"></tbody>
+
+</table>
+
+<hr>
+</div>
+
+<footer>
+<p>© STUDENTHUB</p>
+</footer>
+
+</body>
+</html>

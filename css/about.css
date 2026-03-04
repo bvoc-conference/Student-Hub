@@ -1,0 +1,85 @@
+/* ================= ABOUT PAGE ================= */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 20px;
+}
+
+/* ================= CARDS ================= */
+
+.about-card {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 50px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #3d0f75, #000);
+    color: white;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.about-subtitle {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.about-subtitle span {
+    color: #b983ff;
+}
+
+.about-text {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* ================= HERO IMAGES ================= */
+.hero-card {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.hero-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+}
+
+/* ================= FEATURES GRID ================= */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.feature-box {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: scale(1.05);
+    background: #b983ff;
+    color: black;
+}

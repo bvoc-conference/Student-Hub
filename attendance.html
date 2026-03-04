@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Calculator</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/attendance.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <h2><a href="dashboard.html">STUDENT HUB</a></h2>
+        <nav>
+            <a href="dashboard.html">Home</a>
+            <a href="study.html">Study Planner</a>
+            <a href="attendance.html">Attendance Calculator</a>
+            <a href="expense.html">Expense Tracker</a>
+            <a href="diet.html">Diet Chart</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="logout()">Log Out</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+
+    <h1>Attendance <span>Calculator</span></h1>
+
+<div class="card card-center">
+
+    <h3>Enter Your Attendance Details</h3>
+
+    <div class="form-row">
+        <label for="totalClasses">Total Classes:</label>
+        <input type="number" id="totalClasses">
+    </div>
+
+    <div class="form-row">
+        <label for="attendedClasses">Classes Attended:</label>
+        <input type="number" id="attendedClasses">
+    </div>
+
+    <button onclick="calculateAttendance()">CALCULATE</button>
+
+    <div id="resultBox"></div>
+
+</div>
+
+</div>
+
+<footer>
+    <p>© STUDENTHUB</p>
+</footer>
+
+<script>
+// 🔐 Protect Page
+let currentUser = localStorage.getItem("loggedInUser");
+if (!currentUser) window.location.href = "index.html";
+
+// 🧮 Main Calculation Function
+function calculateAttendance() {
+    let totalInput = document.getElementById("totalClasses");
+    let attendedInput = document.getElementById("attendedClasses");
+
+    let total = parseInt(totalInput.value);
+    let attended = parseInt(attendedInput.value);
+
+    if (isNaN(total) || isNaN(attended) || total <= 0 || attended < 0) {
+        alert("Please enter valid numbers!");
+        return;
+    }
+
+    if (attended > total) {
+        alert("Attended classes cannot be more than total classes!");
+        return;
+    }
+
+    let percentage = ((attended / total) * 100).toFixed(2);
+    let message = "";
+
+    if (percentage >= 85) message = "Excellent Attendance 🔥";
+    else if (percentage >= 75) message = "Good Attendance 👍";
+    else if (percentage >= 67) message = "Safe Zone ✅";
+    else message = "Below Required 67% ❌ Improve Immediately";
+
+    let maxBunks = Math.floor((attended / 0.67) - total);
+    if (maxBunks < 0) maxBunks = 0;
+    let bunkMessage = maxBunks > 0
+        ? "You can bunk " + maxBunks + " more classes and still stay above 67%."
+        : "You cannot bunk any more classes!";
+
+    document.getElementById("resultBox").innerHTML = `
+        <h3>Attendance: ${percentage}%</h3>
+        <p>${message}</p>
+        <p><strong>${bunkMessage}</strong></p>
+    `;
+
+    // 💾 Save per user
+    localStorage.setItem("attendance_" + currentUser, JSON.stringify({ total, attended, percentage }));
+
+    totalInput.value = "";
+    attendedInput.value = "";
+}
+
+// 🔄 Load Previous Data
+window.onload = function() {
+    let saved = JSON.parse(localStorage.getItem("attendance_" + currentUser));
+    if (saved) {
+        document.getElementById("resultBox").innerHTML = `<h3>Last Saved Attendance: ${saved.percentage}%</h3>`;
+    }
+};
+
+// 🚪 Logout
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

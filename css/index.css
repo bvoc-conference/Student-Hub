@@ -1,0 +1,27 @@
+/* ================= HERO TITLE & BUTTONS ================= */
+.hero-title {
+    font-size: 36px;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* ================= HERO IMAGE POP EFFECT ================= */
+.hero-image {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.hero-image:hover {
+    transform: scale(1.1); /* pops bigger */
+    box-shadow: 0 15px 35px rgba(255, 255, 255, 0.4); /* glow/shadow effect */
+}

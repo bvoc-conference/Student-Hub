@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Student Hub</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/signup.css">
+
+<script>
+
+// 🔐 If already logged in → redirect to dashboard
+if (localStorage.getItem("loggedInUser")) {
+    window.location.href = "dashboard.html";
+}
+
+function handleSignup(event) {
+    event.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    // 🚨 Empty field check
+    if (email === "" || password === "") {
+        alert("Please fill all fields ⚠️");
+        return;
+    }
+
+    // 📧 Basic email format check
+    if (!email.includes("@") || !email.includes(".")) {
+        alert("Please enter a valid email address 📧");
+        return;
+    }
+
+    // 🔑 Password length check
+    if (password.length < 6) {
+        alert("Password must be at least 6 characters 🔐");
+        return;
+    }
+
+    // 📦 Get existing users
+    let users = JSON.parse(localStorage.getItem("studentHubUsers")) || [];
+
+    // 🚫 Check duplicate email
+    let duplicate = users.find(user => user.email === email);
+
+    if (duplicate) {
+        alert("Email already registered! Please login ❌");
+        return;
+    }
+
+    // ✅ Add new user
+    users.push({ email, password });
+
+    localStorage.setItem("studentHubUsers", JSON.stringify(users));
+
+    // 🔐 Save login session
+    localStorage.setItem("loggedInUser", email);
+
+    alert("Signup Successful! 🎉 Redirecting to Dashboard...");
+
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</head>
+
+<body>
+<header>
+    <div class="header-container">
+        <h2>Login / <span>SignUp</span></h2>
+    </div>
+</header>
+
+    <section>
+
+        <form onsubmit="handleSignup(event)">
+
+<div class="card card-center signup-card">
+    <h1 class="signup-title">SignUp Now</h1>
+    <form onsubmit="handleSignup(event)">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password">
+        </div>
+        <p class="signup-text">
+            Already a member? <a href="login.html">Login</a>
+        </p>
+        <div class="signup-buttons">
+            <a href="index.html"><button type="button">HOME</button></a>
+            <button type="submit">SIGN UP</button>
+        </div>
+    </form>
+</div>
+        </form>
+
+    </section>
+
+    <footer>
+        <p>© STUDENTHUB</p>
+    </footer>
+
+</body>
+</html>

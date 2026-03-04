@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Hub</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <script>
+        // 🔐 If already logged in, redirect to dashboard
+        if (localStorage.getItem("loggedInUser")) {
+            window.location.href = "dashboard.html";
+        }
+    </script>
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <h2>✨ STUDENT HUB ✨</h2>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="card card-center hero-card">
+
+        <img 
+            src="https://i.pinimg.com/736x/11/42/b6/1142b6aa2656e540ae2750ea9bcb42c0.jpg" 
+            alt="Student Hub Graphic"
+            class="hero-image"
+        >
+
+        <h1 class="hero-title">
+            Manage Your Study,<br>
+            Health and Expenses<br>
+            in One Place
+        </h1>
+
+        <div class="hero-buttons">
+            <a href="about.html">
+                <button>READ MORE</button>
+            </a>
+
+            <a href="login.html">
+                <button>LOG IN</button>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© STUDENTHUB</p>
+</footer>
+
+</body>
+</html>

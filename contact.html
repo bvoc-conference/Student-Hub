@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact - Student Hub</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/contact.css">
+
+<script>
+
+let currentUser;
+
+// 🔐 Protect Page
+window.onload = function () {
+
+    currentUser = localStorage.getItem("loggedInUser");
+
+    if (!currentUser) {
+        window.location.href = "index.html";
+        return;
+    }
+};
+
+
+// 📩 Submit Contact Form
+function submitForm() {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !message) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let contactData = JSON.parse(
+        localStorage.getItem("contactData_" + currentUser)
+    ) || [];
+
+    contactData.push({
+        name: name,
+        email: email,
+        message: message,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem(
+        "contactData_" + currentUser,
+        JSON.stringify(contactData)
+    );
+
+    alert("Message sent successfully! Student Hub Team will contact you.");
+
+    // 🧹 Clear fields
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("message").value = "";
+}
+
+
+// 🚪 Logout
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+  <div class="header-container">
+      <h2><a href="dashboard.html" class="logo">STUDENT HUB</a></h2>
+      <nav>
+          <a href="dashboard.html">Home</a>
+          <a href="study.html">Study Planner</a>
+          <a href="attendance.html">Attendance Calculator</a>
+          <a href="expense.html">Expense Tracker</a>
+          <a href="diet.html">Diet Chart</a>
+          <a href="contact.html">Contact</a>
+          <a href="#" onclick="logout()">Log Out</a>
+      </nav>
+  </div>
+</header>
+
+<div class="container">
+
+    <h1>Contact <span>Form</span></h1>
+
+    <div class="card card-center">
+
+        <h3>Send Us a Message</h3>
+
+        <div class="form-row">
+            <label for="name">Name</label>
+            <input type="text" id="name">
+        </div>
+
+        <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email">
+        </div>
+
+        <div class="form-row">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4"></textarea>
+        </div>
+
+        <button onclick="submitForm()">SUBMIT</button>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© STUDENTHUB</p>
+</footer>
+
+</body>
+</html>

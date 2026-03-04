@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Diet Chart - Student Hub</title>
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/diet.css">
+
+<script>
+
+let currentUser;
+
+// 🔐 Protect Page + Load Data
+window.onload = function () {
+
+    currentUser = localStorage.getItem("loggedInUser");
+
+    if (!currentUser) {
+        window.location.href = "index.html";
+        return;
+    }
+
+    loadDiet();
+};
+
+
+// 📦 Load Diet Data
+function loadDiet() {
+
+    let dietData = JSON.parse(
+        localStorage.getItem("dietData_" + currentUser)
+    );
+
+    // Default diet if no data exists
+    if (!dietData) {
+        dietData = {
+            breakfast: "Milk, Fruits",
+            lunch: "Dal, Rice, Roti",
+            evening: "Dry Fruits",
+            dinner: "Roti, Sabzi"
+        };
+
+        localStorage.setItem(
+            "dietData_" + currentUser,
+            JSON.stringify(dietData)
+        );
+    }
+
+    document.getElementById("breakfast").value = dietData.breakfast;
+    document.getElementById("lunch").value = dietData.lunch;
+    document.getElementById("evening").value = dietData.evening;
+    document.getElementById("dinner").value = dietData.dinner;
+}
+
+
+// 💾 Save Diet
+function saveDiet() {
+
+    let dietData = {
+        breakfast: document.getElementById("breakfast").value.trim(),
+        lunch: document.getElementById("lunch").value.trim(),
+        evening: document.getElementById("evening").value.trim(),
+        dinner: document.getElementById("dinner").value.trim()
+    };
+
+    localStorage.setItem(
+        "dietData_" + currentUser,
+        JSON.stringify(dietData)
+    );
+
+    alert("Diet Updated Successfully!");
+}
+
+
+// 🚪 Logout
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- Navigation -->
+<header>
+    <div class="header-container">
+        <h2><a href="dashboard.html">STUDENT HUB</a></h2>
+        <nav>
+            <a href="dashboard.html">Home</a>
+            <a href="study.html">Study Planner</a>
+            <a href="attendance.html">Attendance Calculator</a>
+            <a href="expense.html">Expense Tracker</a>
+            <a href="diet.html">Diet Chart</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="logout()">Log Out</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+
+    <h1>Diet <span>Chart</span></h1>
+
+    <div class="card card-center diet-card">
+
+        <h3>Update Your Daily Diet</h3>
+
+        <div class="form-row">
+            <label>Breakfast:</label>
+            <input type="text" id="breakfast">
+        </div>
+
+        <div class="form-row">
+            <label>Lunch:</label>
+            <input type="text" id="lunch">
+        </div>
+
+        <div class="form-row">
+            <label>Evening:</label>
+            <input type="text" id="evening">
+        </div>
+
+        <div class="form-row">
+            <label>Dinner:</label>
+            <input type="text" id="dinner">
+        </div>
+
+        <button onclick="saveDiet()">Save Changes</button>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>© STUDENTHUB</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,164 @@
+/* ================= DASHBOARD HEADER ================= */
+.header-container {
+    max-width: 1200px;
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between; /* logo left, links right */
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* ================= DASHBOARD LOGO ================= */
+header .logo {
+    color: #b983ff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+/* ================= DASHBOARD NAV LINKS ================= */
+header nav {
+    display: flex;
+    gap: 20px;          /* equal spacing between links */
+    flex-wrap: wrap;    /* wrap on smaller screens */
+}
+
+header nav a {
+    text-decoration: none;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+header nav a:hover {
+    background: #7a3cff; /* hover highlight */
+    color: black;
+    transform: scale(1.05);
+}
+/* ================= DASHBOARD TITLE ================= */
+.dashboard-title {
+    font-size: 36px;
+    text-align: center;
+    margin: 40px 0 30px 0;
+}
+
+.dashboard-title span {
+    color: #b983ff;
+}
+
+/* ================= MOTIVATION QUOTE CARD ================= */
+.quote-card {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 40px 30px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #7a3cff, #000);
+    color: white;
+    text-align: center;
+    position: relative;
+    font-style: italic;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quote-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.4);
+}
+
+.quote-mark {
+    font-size: 50px;
+    line-height: 0.5;
+}
+
+.quote-text {
+    font-size: 20px;
+    margin: 15px 0;
+}
+
+.quote-author {
+    font-size: 16px;
+    margin-top: 10px;
+    color: #ddd;
+}
+
+/* ================= ABOUT SECTION ================= */
+.about-card {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 50px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #3d0f75, #000);
+    color: white;
+    text-align: center;
+}
+
+.about-title {
+    font-size: 36px;
+    margin-bottom: 25px;
+}
+
+.about-subtitle {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.about-subtitle span {
+    color: #b983ff;
+}
+
+.about-text {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* ================= HERO IMAGES ================= */
+.hero-card {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.hero-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+}
+
+/* ================= FEATURES GRID ================= */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.feature-box {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: scale(1.05);
+    background: #b983ff;
+    color: black;
+}

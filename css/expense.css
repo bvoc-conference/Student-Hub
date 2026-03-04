@@ -1,0 +1,130 @@
+/* ================= EXPENSE PAGE ================= */
+
+/* Container spacing (same as study planner) */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px 20px;
+    text-align:center;
+}
+
+/* ================= PAGE TITLE ================= */
+
+.container h1{
+    font-size:40px;
+    margin-bottom:35px;
+}
+
+.container h1 span{
+    color:#b983ff;
+}
+
+/* ================= ADD EXPENSE CARD ================= */
+
+.card{
+    background:linear-gradient(135deg,#3d0f75,#000);
+    padding:40px 35px;
+    border-radius:25px;
+    max-width:520px;
+    margin:0 auto 50px auto;
+}
+
+/* Card heading */
+
+.card h3{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+/* ================= FORM ================= */
+
+.card label{
+    display:block;
+    margin-bottom:6px;
+    font-size:14px;
+    text-align:left;
+}
+
+.card input{
+    width:100%;
+    padding:10px;
+    border-radius:20px;
+    border:none;
+    outline:none;
+    margin-bottom:15px;
+    background:#ddd7c2;
+}
+
+/* Button */
+
+.card button{
+    width:100%;
+    margin-top:10px;
+}
+
+/* ================= EXPENSE LIST TITLE ================= */
+
+.container h2{
+    margin-top:30px;
+    margin-bottom:25px;
+}
+
+/* ================= TABLE ================= */
+
+table{
+    margin:auto;
+    border-collapse:collapse;
+    width:80%;
+    max-width:900px;
+    background:linear-gradient(135deg,#3d0f75,#000);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+/* Table cells */
+
+th, td{
+    padding:16px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+/* Table header */
+
+th{
+    background:rgba(255,255,255,0.08);
+}
+
+/* Delete button */
+
+table button{
+    padding:6px 14px;
+    border-radius:15px;
+}
+table {
+    margin: 30px auto 30px auto;
+}
+/* ================= DASHBOARD-LIKE HEADER ================= */
+
+header .logo {
+    color: #b983ff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+header nav a {
+    text-decoration: none;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+
+header nav a:hover {
+    background: #7a3cff;
+    color: black;
+    transform: scale(1.05);
+}

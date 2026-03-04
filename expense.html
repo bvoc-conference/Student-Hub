@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker - Student Hub</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/expense.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <h2><a href="dashboard.html" class="logo">STUDENT HUB</a></h2>
+        <nav>
+            <a href="dashboard.html">Home</a>
+            <a href="study.html">Study Planner</a>
+            <a href="attendance.html">Attendance Calculator</a>
+            <a href="expense.html">Expense Tracker</a>
+            <a href="diet.html">Diet Chart</a>
+            <a href="contact.html">Contact</a>
+            <a href="#" onclick="logout()">Log Out</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container">
+
+<h1>Expense <span>Tracker</span></h1>
+
+<div class="card card-center">
+
+<h3>Add Expense</h3>
+
+<div class="form-row">
+<label for="expenseDate">Date:</label>
+<input type="date" id="expenseDate">
+</div>
+
+<div class="form-row">
+<label for="expenseName">Expense Name:</label>
+<input type="text" id="expenseName">
+</div>
+
+<div class="form-row">
+<label for="expenseAmount">Amount:</label>
+<input type="number" id="expenseAmount">
+</div>
+
+<button onclick="addExpense()">ADD</button>
+
+</div>
+
+<hr>
+
+<h2>Expense List</h2>
+
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Expense</th>
+<th>Amount</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="expenseTableBody"></tbody>
+
+</table>
+
+<hr>
+
+</div>
+
+<footer>
+    <p>© STUDENTHUB</p>
+</footer>
+
+<script>
+
+// 🔐 Protect Page
+let currentUser = localStorage.getItem("loggedInUser");
+
+if (!currentUser) {
+    window.location.href = "index.html";
+}
+
+// 📦 Get All Data
+function getAllData() {
+    return JSON.parse(localStorage.getItem("studentHubData")) || {};
+}
+
+// 💾 Save All Data
+function saveAllData(data) {
+    localStorage.setItem("studentHubData", JSON.stringify(data));
+}
+
+// ➕ Add Expense
+function addExpense() {
+
+    let date = document.getElementById("expenseDate").value;
+    let name = document.getElementById("expenseName").value.trim();
+    let amount = document.getElementById("expenseAmount").value;
+
+    if (!date || !name || !amount) {
+        alert("Fill all fields!");
+        return;
+    }
+
+    let allData = getAllData();
+
+    if (!allData[currentUser]) {
+        allData[currentUser] = { expenses: [] };
+    }
+
+    if (!allData[currentUser].expenses) {
+        allData[currentUser].expenses = [];
+    }
+
+    allData[currentUser].expenses.push({ date, name, amount });
+
+    saveAllData(allData);
+
+    // 🧹 Clear fields
+    document.getElementById("expenseDate").value = "";
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+
+    displayExpenses();
+}
+
+// 🗑 Delete Expense
+function deleteExpense(index) {
+
+    let allData = getAllData();
+
+    allData[currentUser].expenses.splice(index, 1);
+
+    saveAllData(allData);
+
+    displayExpenses();
+}
+
+// 📋 Display Expenses
+function displayExpenses() {
+
+    let allData = getAllData();
+
+    if (!allData[currentUser] || !allData[currentUser].expenses) return;
+
+    let expenses = allData[currentUser].expenses;
+
+    let tableBody = document.getElementById("expenseTableBody");
+    tableBody.innerHTML = "";
+
+    expenses.forEach((expense, index) => {
+
+        let row = `
+            <tr>
+                <td>${expense.date}</td>
+                <td>${expense.name}</td>
+                <td>₹${expense.amount}</td>
+                <td>
+                    <button onclick="deleteExpense(${index})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `;
+
+        tableBody.innerHTML += row;
+    });
+}
+
+// 🚪 Logout
+function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "index.html";
+}
+
+// 🔄 Load on page open
+displayExpenses();
+
+</script>
+
+</body>
+</html>
